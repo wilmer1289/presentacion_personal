@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acciones | Wilmer Artemio Rodriguez Baltazar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #059669;
+            --accent: #dc2626;
+            --warning: #d97706;
+            --dark: #0f172a;
+            --light: #f8fafc;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: var(--light);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #2563eb 0%, #059669 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .floating {
+            animation: floating 6s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .pulse-glow {
+            animation: pulse-glow 4s ease-in-out infinite;
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(37, 99, 235, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(37, 99, 235, 0.6); }
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: linear-gradient(135deg, #2563eb, #059669);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .section-reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s ease;
+        }
+        
+        .section-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .action-card {
+            transition: all 0.3s ease;
+            border-left: 4px solid;
+        }
+        
+        .action-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .progress-ring {
+            transform: rotate(-90deg);
+        }
+        
+        .progress-ring-circle {
+            transition: stroke-dashoffset 1.5s ease-in-out;
+        }
+        
+        .particle {
+            position: absolute;
+            background: radial-gradient(circle, #2563eb 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        
+        .checklist-item {
+            transition: all 0.3s ease;
+        }
+        
+        .checklist-item.completed {
+            opacity: 0.7;
+            text-decoration: line-through;
+        }
+        
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .status-pending {
+            background: rgba(217, 119, 6, 0.2);
+            color: #f59e0b;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+        
+        .status-in-progress {
+            background: rgba(37, 99, 235, 0.2);
+            color: #60a5fa;
+            border: 1px solid rgba(96, 165, 250, 0.3);
+        }
+        
+        .status-completed {
+            background: rgba(5, 150, 105, 0.2);
+            color: #34d399;
+            border: 1px solid rgba(52, 211, 153, 0.3);
+        }
+        
+        .image-container {
+            background: linear-gradient(135deg, #1e40af 0%, #7c3aed 50%, #06b6d4 100%);
+            border: 2px solid rgba(96, 165, 250, 0.3);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            overflow: hidden;
+            border-radius: 8px;
+        }
+        
+        .image-container:hover {
+            border-color: #60a5fa;
+            transform: scale(1.02);
+        }
+        
+        .evidence-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .evidence-card {
+            transition: all 0.3s ease;
+        }
+        
+        .evidence-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .evidence-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 1001;
+        }
+    </style>
+</head>
+<body class="min-h-screen relative">
+    <!-- Fondo de partículas -->
+    <div id="particles-container" class="fixed inset-0 z-0"></div>
+    
+    <!-- Modal para mostrar imágenes en grande -->
+    <div id="image-modal" class="modal">
+        <span class="close-modal">&times;</span>
+        <img class="modal-content" id="modal-image" src="" alt="Imagen ampliada">
+    </div>
+    
+    <!-- Navegación -->
+    <nav class="fixed top-0 w-full z-50 py-4 px-6 glass-card">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-r from-blue-500 to-green-500 flex items-center justify-center pulse-glow">
+                    <span class="text-white font-bold text-lg">W</span>
+                </div>
+                <span class="text-xl font-bold gradient-text">Wilmer Rodriguez</span>
+            </div>
+            
+            <div class="hidden md:flex space-x-8">
+                <a href="index.html" class="nav-link text-blue-200 hover:text-white font-medium transition-all duration-300">Inicio</a>
+                <a href="habilidades.html" class="nav-link text-blue-200 hover:text-white font-medium transition-all duration-300">Habilidades</a>
+                <a href="retos.html" class="nav-link text-blue-200 hover:text-white font-medium transition-all duration-300">Retos</a>
+                <a href="#implementacion" class="nav-link text-blue-200 hover:text-white font-medium transition-all duration-300">Implementación</a>
+                <a href="#evidencias" class="nav-link text-blue-200 hover:text-white font-medium transition-all duration-300">Evidencias</a>
+                <a href="business.html" class="nav-link text-blue-200 hover:text-white font-medium transition-all duration-300">Business</a>
+            </div>
+            
+            <button class="md:hidden text-blue-200 text-2xl" id="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Menú móvil -->
+        <div id="mobile-menu" class="hidden md:hidden mt-4 py-4 glass-card rounded-lg">
+            <div class="flex flex-col space-y-4 px-4">
+                <a href="index.html" class="text-blue-200 hover:text-white font-medium transition-all duration-300">Inicio</a>
+                <a href="habilidades.html" class="text-blue-200 hover:text-white font-medium transition-all duration-300">Habilidades</a>
+                <a href="retos.html" class="text-blue-200 hover:text-white font-medium transition-all duration-300">Retos</a>
+                <a href="#implementacion" class="text-blue-200 hover:text-white font-medium transition-all duration-300">Implementación</a>
+                <a href="#evidencias" class="text-blue-200 hover:text-white font-medium transition-all duration-300">Evidencias</a>
+                <a href="business.html" class="text-blue-200 hover:text-white font-medium transition-all duration-300">Business</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="pt-32 pb-20 relative">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <!-- Elementos decorativos -->
+            <div class="absolute top-20 left-10 w-6 h-6 bg-blue-500 rounded-full floating opacity-60"></div>
+            <div class="absolute top-40 right-20 w-8 h-8 bg-green-500 rounded-full floating opacity-40" style="animation-delay: 1s;"></div>
+            
+            <div class="mb-8">
+                <div class="w-32 h-32 mx-auto mb-6 rounded-full bg-gradient-to-br from-blue-600 to-green-500 flex items-center justify-center pulse-glow">
+                    <i class="fas fa-rocket text-5xl text-white"></i>
+                </div>
+            </div>
+            
+            <h1 class="text-5xl md:text-6xl font-black mb-6 text-white">
+                Plan de Acción
+            </h1>
+            
+            <div class="text-2xl md:text-3xl text-blue-300 font-light mb-8">
+                Implementación y Seguimiento de Soluciones
+            </div>
+            
+            <p class="text-xl text-blue-200 max-w-3xl mx-auto leading-relaxed mb-12">
+                Transformando estrategias en acciones concretas. Aquí detallo el plan específico 
+                para superar mis desafíos y las evidencias de mi progreso continuo.
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+                <div class="glass-card p-6 text-center">
+                    <div class="text-3xl font-bold gradient-text mb-2">12</div>
+                    <div class="text-blue-300">Acciones Definidas</div>
+                </div>
+                <div class="glass-card p-6 text-center">
+                    <div class="text-3xl font-bold gradient-text mb-2">6</div>
+                    <div class="text-blue-300">Meses de Ejecución</div>
+                </div>
+                <div class="glass-card p-6 text-center">
+                    <div class="text-3xl font-bold gradient-text mb-2">4</div>
+                    <div class="text-blue-300">Áreas de Enfoque</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resumen del Plan -->
+    <section id="resumen" class="py-20 relative section-reveal">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">
+                    Resumen del <span class="gradient-text">Plan</span>
+                </h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-blue-500 to-green-500 mx-auto mb-8"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                <div class="glass-card p-8">
+                    <h3 class="text-2xl font-bold text-white mb-6">Objetivo Principal</h3>
+                    <p class="text-blue-200 mb-6">
+                        Desarrollar habilidades de comunicación asertiva que me permitan expresar ideas complejas 
+                        de manera clara y persuasiva, mejorando mi capacidad de influencia en equipos técnicos.
+                    </p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-blue-500/20 rounded-xl flex items-center justify-center mr-4">
+                            <i class="fas fa-calendar-alt text-xl text-blue-400"></i>
+                        </div>
+                        <div>
+                            <div class="text-white font-semibold">Duración Total</div>
+                            <div class="text-blue-300">6 meses (Febrero - Julio 2024)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card p-8">
+                    <h3 class="text-2xl font-bold text-white mb-6">Progreso General</h3>
+                    <div class="flex items-center justify-center mb-6">
+                        <div class="relative w-32 h-32">
+                            <svg class="w-32 h-32 progress-ring" width="120" height="120">
+                                <circle
+                                    class="text-blue-500/20"
+                                    stroke-width="8"
+                                    stroke="currentColor"
+                                    fill="transparent"
+                                    r="52"
+                                    cx="60"
+                                    cy="60"
+                                />
+                                <circle
+                                    class="progress-ring-circle text-blue-500"
+                                    stroke-width="8"
+                                    stroke-linecap="round"
+                                    stroke="currentColor"
+                                    fill="transparent"
+                                    r="52"
+                                    cx="60"
+                                    cy="60"
+                                    stroke-dasharray="326.56"
+                                    stroke-dashoffset="98"
+                                />
+                            </svg>
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <span class="text-2xl font-bold text-white">70%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center text-blue-300">
+                        Progreso general del plan de implementación
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Plan de Implementación -->
+    <section id="implementacion" class="py-20 relative section-reveal">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">
+                    Plan de <span class="gradient-text">Implementación</span>
+                </h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-blue-500 to-green-500 mx-auto mb-8"></div>
+                <p class="text-xl text-blue-200 max-w-2xl mx-auto">
+                    Acciones específicas organizadas por fases de ejecución
+                </p>
+            </div>
+
+            <div class="space-y-8">
+                <!-- Fase 1 -->
+                <div class="glass-card p-8">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-purple-500/20 rounded-xl flex items-center justify-center mr-4">
+                            <span class="text-xl font-bold text-purple-400">1</span>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-white">Fase 1: Fundamentos (Mes 1)</h3>
+                            <p class="text-blue-300">Establecer bases sólidas de comunicación</p>
+                        </div>
+                        <div class="ml-auto">
+                            <span class="status-badge status-completed">Completado</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="action-card p-6 border-purple-500">
+                            <h4 class="text-lg font-semibold text-white mb-3">Curso de Comunicación Asertiva</h4>
+                            <div class="flex justify-between items-center mb-4">
+                                <span class="text-blue-300 text-sm">Duración: 4 semanas</span>
+                                <span class="status-badge status-completed">Completado</span>
+                            </div>
+                            
+                            <!-- Espacio para imagen del certificado -->
+                            <div class="mb-4">
+                                <div class="image-container rounded-lg h-40 mb-2">
+                                    <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Certificado de Comunicación Asertiva" class="evidence-image">
+                                </div>
+                                <p class="text-blue-300 text-xs text-center">Certificado de Comunicación Asertiva</p>
+                            </div>
+                            
+                            <ul class="text-blue-200 space-y-2 text-sm">
+                                <li class="checklist-item completed">Inscripción en curso online</li>
+                                <li class="checklist-item completed">Completar módulos 1-3</li>
+                                <li class="checklist-item completed">Ejercicios prácticos semanales</li>
+                                <li class="checklist-item completed">Evaluación final</li>
+                            </ul>
+                        </div>
+
+                        <div class="action-card p-6 border-purple-500">
+                            <h4 class="text-lg font-semibold text-white mb-3">Grabación de Presentaciones</h4>
+                            <div class="flex justify-between items-center mb-4">
+                                <span class="text-blue-300 text-sm">Frecuencia: 3 sesiones</span>
+                                <span class="status-badge status-completed">Completado</span>
+                            </div>
+                            
+                            <!-- Espacio para capturas de presentaciones -->
+                            <div class="mb-4">
+                                <div class="image-container rounded-lg h-40 mb-2">
+                                    <img src="https://cide.pucp.edu.pe/wp-content/uploads/2023/02/handshake-business-men-concept-scaled.jpg" alt="Capturas de Presentación" class="evidence-image">
+                                </div>
+                                <p class="text-blue-300 text-xs text-center">Evidencia de grabaciones de práctica</p>
+                            </div>
+                            
+                            <ul class="text-blue-200 space-y-2 text-sm">
+                                <li class="checklist-item completed">Preparar material para grabación</li>
+                                <li class="checklist-item completed">Grabar y analizar primera presentación</li>
+                                <li class="checklist-item completed">Implementar mejoras identificadas</li>
+                                <li class="checklist-item completed">Grabación final de evaluación</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fase 2 -->
+                <div class="glass-card p-8">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-blue-500/20 rounded-xl flex items-center justify-center mr-4">
+                            <span class="text-xl font-bold text-blue-400">2</span>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-white">Fase 2: Aplicación Práctica (Meses 2-3)</h3>
+                            <p class="text-blue-300">Implementar técnicas en entornos reales</p>
+                        </div>
+                        <div class="ml-auto">
+                            <span class="status-badge status-in-progress">En Progreso</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="action-card p-6 border-blue-500">
+                            <h4 class="text-lg font-semibold text-white mb-3">Participación Activa en Reuniones</h4>
+                            <div class="flex justify-between items-center mb-4">
+                                <span class="text-blue-300 text-sm">Frecuencia: Semanal</span>
+                                <span class="status-badge status-in-progress">En Progreso</span>
+                            </div>
+                            
+                            <!-- Espacio para evidencias de reuniones -->
+                            <div class="mb-4">
+                                <div class="image-container rounded-lg h-40 mb-2">
+                                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Evidencias de Reuniones" class="evidence-image">
+                                </div>
+                                <p class="text-blue-300 text-xs text-center">Agendas, minutas o fotos de reuniones</p>
+                            </div>
+                            
+                            <ul class="text-blue-200 space-y-2 text-sm">
+                                <li class="checklist-item completed">Preparar puntos de discusión</li>
+                                <li class="checklist-item completed">Participar en 4 reuniones técnicas</li>
+                                <li class="checklist-item">Liderar 2 discusiones específicas</li>
+                                <li class="checklist-item">Recibir retroalimentación del equipo</li>
+                            </ul>
+                        </div>
+
+                        <div class="action-card p-6 border-blue-500">
+                            <h4 class="text-lg font-semibold text-white mb-3">Sesiones de Mentoría</h4>
+                            <div class="flex justify-between items-center mb-4">
+                                <span class="text-blue-300 text-sm">Duración: 8 semanas</span>
+                                <span class="status-badge status-in-progress">En Progreso</span>
+                            </div>
+                            
+                            <!-- Espacio para evidencias de mentoría -->
+                            <div class="mb-4">
+                                <div class="image-container rounded-lg h-40 mb-2">
+                                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Sesiones de Mentoría" class="evidence-image">
+                                </div>
+                                <p class="text-blue-300 text-xs text-center">Fotos o materiales de sesiones</p>
+                            </div>
+                            
+                            <ul class="text-blue-200 space-y-2 text-sm">
+                                <li class="checklist-item completed">Identificar mentor senior</li>
+                                <li class="checklist-item completed">Establecer plan de mentoría</li>
+                                <li class="checklist-item">4 sesiones de mentoría completadas</li>
+                                <li class="checklist-item">Implementar recomendaciones</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fase 3 -->
+                <div class="glass-card p-8">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-green-500/20 rounded-xl flex items-center justify-center mr-4">
+                            <span class="text-xl font-bold text-green-400">3</span>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-white">Fase 3: Liderazgo Comunicativo (Meses 4-5)</h3>
+                            <p class="text-blue-300">Asumir roles de comunicación más activos</p>
+                        </div>
+                        <div class="ml-auto">
+                            <span class="status-badge status-pending">Pendiente</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="action-card p-6 border-green-500">
+                            <h4 class="text-lg font-semibold text-white mb-3">Liderazgo en Reuniones Técnicas</h4>
+                            <div class="flex justify-between items-center mb-4">
+                                <span class="text-blue-300 text-sm">Frecuencia: Semanal</span>
+                                <span class="status-badge status-pending">Pendiente</span>
+                            </div>
+                            
+                            <!-- Espacio para evidencias de liderazgo -->
+                            <div class="mb-4">
+                                <div class="image-container rounded-lg h-40 mb-2">
+                                    <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Liderazgo en Reuniones" class="evidence-image">
+                                </div>
+                                <p class="text-blue-300 text-xs text-center">Evidencias de reuniones lideradas</p>
+                            </div>
+                            
+                            <ul class="text-blue-200 space-y-2 text-sm">
+                                <li class="checklist-item">Preparar agendas estructuradas</li>
+                                <li class="checklist-item">Liderar 8 reuniones técnicas</li>
+                                <li class="checklist-item">Moderar debates complejos</li>
+                                <li class="checklist-item">Documentar acuerdos y acciones</li>
+                            </ul>
+                        </div>
+
+                        <div class="action-card p-6 border-green-500">
+                            <h4 class="text-lg font-semibold text-white mb-3">Presentaciones en Comunidad Tech</h4>
+                            <div class="flex justify-between items-center mb-4">
+                                <span class="text-blue-300 text-sm">Cantidad: 2 presentaciones</span>
+                                <span class="status-badge status-pending">Pendiente</span>
+                            </div>
+                            
+                            <!-- Espacio para evidencias de presentaciones -->
+                            <div class="mb-4">
+                                <div class="image-container rounded-lg h-40 mb-2">
+                                    <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Presentaciones Públicas" class="evidence-image">
+                                </div>
+                                <p class="text-blue-300 text-xs text-center">Fotos o materiales de presentaciones</p>
+                            </div>
+                            
+                            <ul class="text-blue-200 space-y-2 text-sm">
+                                <li class="checklist-item">Preparar contenido técnico</li>
+                                <li class="checklist-item">Practicar presentación</li>
+                                <li class="checklist-item">Presentar en meetup local</li>
+                                <li class="checklist-item">Recibir retroalimentación</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Evidencias y Métricas -->
+    <section id="evidencias" class="py-20 relative section-reveal">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">
+                    Evidencias y <span class="gradient-text">Métricas</span>
+                </h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-blue-500 to-green-500 mx-auto mb-8"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                <div class="glass-card p-6 text-center">
+                    <div class="w-16 h-16 bg-blue-500/20 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-chart-line text-2xl text-blue-400"></i>
+                    </div>
+                    <div class="text-2xl font-bold text-white mb-2">85%</div>
+                    <div class="text-blue-300 text-sm">Confianza al hablar en público</div>
+                </div>
+
+                <div class="glass-card p-6 text-center">
+                    <div class="w-16 h-16 bg-green-500/20 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-comments text-2xl text-green-400"></i>
+                    </div>
+                    <div class="text-2xl font-bold text-white mb-2">12</div>
+                    <div class="text-green-300 text-sm">Reuniones lideradas</div>
+                </div>
+
+                <div class="glass-card p-6 text-center">
+                    <div class="w-16 h-16 bg-purple-500/20 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-file-alt text-2xl text-purple-400"></i>
+                    </div>
+                    <div class="text-2xl font-bold text-white mb-2">5</div>
+                    <div class="text-purple-300 text-sm">Documentos técnicos creados</div>
+                </div>
+
+                <div class="glass-card p-6 text-center">
+                    <div class="w-16 h-16 bg-orange-500/20 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-users text-2xl text-orange-400"></i>
+                    </div>
+                    <div class="text-2xl font-bold text-white mb-2">8/10</div>
+                    <div class="text-orange-300 text-sm">Evaluación de equipo</div>
+                </div>
+            </div>
+
+            <!-- Galería de Evidencias -->
+            <div class="glass-card p-8 mb-12">
+                <h3 class="text-2xl font-bold text-white mb-6">Galería de Evidencias</h3>
+                
+                <div class="evidence-grid">
+                    <!-- Evidencia 1 -->
+                    <div class="evidence-card glass-card p-4">
+                        <div class="image-container rounded-lg h-48 mb-3">
+                            <img src="https://images.unsplash.com/photo-1561089489-f13d5e730d72?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Certificado 1" class="evidence-image">
+                        </div>
+                        <p class="text-blue-300 text-sm text-center">Certificado de Comunicación Asertiva</p>
+                    </div>
+
+                    <!-- Evidencia 2 -->
+                    <div class="evidence-card glass-card p-4">
+                        <div class="image-container rounded-lg h-48 mb-3">
+                            <img src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Presentación Grabada" class="evidence-image">
+                        </div>
+                        <p class="text-blue-300 text-sm text-center">Sesión de práctica grabada</p>
+                    </div>
+
+                    <!-- Evidencia 3 -->
+                    <div class="evidence-card glass-card p-4">
+                        <div class="image-container rounded-lg h-48 mb-3">
+                            <img src="https://competenciasdelsiglo21.com/wp-content/uploads/2018/06/reuniones-de-equipos.jpg" alt="Reunión de Equipo" class="evidence-image">
+                        </div>
+                        <p class="text-blue-300 text-sm text-center">Participación en reunión técnica</p>
+                    </div>
+
+                    <!-- Evidencia 4 -->
+                    <div class="evidence-card glass-card p-4">
+                        <div class="image-container rounded-lg h-48 mb-3">
+                            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Sesión de Mentoría" class="evidence-image">
+                        </div>
+                        <p class="text-blue-300 text-sm text-center">Sesión con mentor senior</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card p-8">
+                <h3 class="text-2xl font-bold text-white mb-6">Evidencias de Progreso</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-blue-500/10 rounded-xl p-6 border border-blue-500/20">
+                        <h4 class="text-lg font-semibold text-white mb-3">Certificaciones Obtenidas</h4>
+                        <ul class="text-blue-200 space-y-2">
+                            <li class="flex items-center">
+                                <i class="fas fa-certificate text-blue-400 mr-3"></i>
+                                <span>Comunicación Asertiva - Coursera</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-certificate text-blue-400 mr-3"></i>
+                                <span>Presentaciones Efectivas - Udemy</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-green-500/10 rounded-xl p-6 border border-green-500/20">
+                        <h4 class="text-lg font-semibold text-white mb-3">Proyectos de Práctica</h4>
+                        <ul class="text-green-200 space-y-2">
+                            <li class="flex items-center">
+                                <i class="fas fa-folder text-green-400 mr-3"></i>
+                                <span>Documentación API REST</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-folder text-green-400 mr-3"></i>
+                                <span>Presentación Arquitectura Microservicios</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Próximos Pasos -->
+    <section class="py-20 relative section-reveal">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="glass-card p-8 text-center">
+                <h2 class="text-3xl font-bold text-white mb-6">Próximos Pasos</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="text-center">
+                        <div class="w-12 h-12 bg-blue-500/20 rounded-xl flex items-center justify-center mx-auto mb-3">
+                            <i class="fas fa-microphone text-xl text-blue-400"></i>
+                        </div>
+                        <h4 class="text-lg font-semibold text-white mb-2">Presentación Pública</h4>
+                        <p class="text-blue-300 text-sm">Preparar charla para comunidad tech local</p>
+                    </div>
+
+                    <div class="text-center">
+                        <div class="w-12 h-12 bg-green-500/20 rounded-xl flex items-center justify-center mx-auto mb-3">
+                            <i class="fas fa-handshake text-xl text-green-400"></i>
+                        </div>
+                        <h4 class="text-lg font-semibold text-white mb-2">Mentoría a Pares</h4>
+                        <p class="text-green-300 text-sm">Compartir conocimientos con compañeros</p>
+                    </div>
+
+                    <div class="text-center">
+                        <div class="w-12 h-12 bg-purple-500/20 rounded-xl flex items-center justify-center mx-auto mb-3">
+                            <i class="fas fa-video text-xl text-purple-400"></i>
+                        </div>
+                        <h4 class="text-lg font-semibold text-white mb-2">Contenido en Video</h4>
+                        <p class="text-purple-300 text-sm">Crear tutoriales técnicos en video</p>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-r from-blue-500/20 to-green-500/20 rounded-xl p-6 border border-blue-500/30">
+                    <p class="text-blue-200">
+                        <strong>Objetivo a Largo Plazo:</strong> Posicionarme como referente técnico 
+                        con capacidad de comunicación excepcional, capaz de liderar equipos y 
+                        influir en decisiones estratégicas mediante una comunicación clara y persuasiva.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Navegación -->
+    <section class="py-16 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <a href="retos.html" class="glass-card p-6 text-center transition-all duration-300 hover:scale-105 group">
+                    <i class="fas fa-arrow-left text-2xl text-blue-400 mb-4 group-hover:scale-110 transition-transform"></i>
+                    <h3 class="text-xl font-bold text-white mb-2">Mis Retos</h3>
+                    <p class="text-blue-300">Volver al análisis FODA</p>
+                </a>
+                
+                <a href="business.html" class="glass-card p-6 text-center transition-all duration-300 hover:scale-105 group">
+                    <i class="fas fa-arrow-right text-2xl text-green-400 mb-4 group-hover:scale-110 transition-transform"></i>
+                    <h3 class="text-xl font-bold text-white mb-2">Business Canvas</h3>
+                    <p class="text-green-300">Ver mi modelo de negocio personal</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 glass-card border-t border-blue-500/20">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0 text-center md:text-left">
+                    <h3 class="text-2xl font-bold gradient-text mb-2">Wilmer Rodriguez</h3>
+                    <p class="text-blue-300">Planificación Estratégica Personal</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-blue-300 hover:text-white transition duration-300 text-2xl">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                    <a href="#" class="text-blue-300 hover:text-white transition duration-300 text-2xl">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="#" class="text-blue-300 hover:text-white transition duration-300 text-2xl">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="border-t border-blue-500/20 mt-8 pt-8 text-center text-blue-400">
+                <p>&copy; 2025 Wilmer Artemio Rodriguez Baltazar. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Toggle del menú móvil
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // Animación de partículas
+        function createParticles() {
+            const container = document.getElementById('particles-container');
+            const particleCount = 30;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                const size = Math.random() * 100 + 20;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                
+                const opacity = Math.random() * 0.1 + 0.05;
+                particle.style.opacity = opacity;
+                
+                container.appendChild(particle);
+            }
+        }
+
+        // Toggle de checklist items
+        document.querySelectorAll('.checklist-item').forEach(item => {
+            item.addEventListener('click', function() {
+                this.classList.toggle('completed');
+            });
+        });
+
+        // Modal para mostrar imágenes en grande
+        function openModal(imageUrl) {
+            const modal = document.getElementById('image-modal');
+            const modalImg = document.getElementById('modal-image');
+            modal.style.display = 'flex';
+            modalImg.src = imageUrl;
+        }
+
+        // Cerrar modal
+        document.querySelector('.close-modal').addEventListener('click', function() {
+            document.getElementById('image-modal').style.display = 'none';
+        });
+
+        // Cerrar modal al hacer clic fuera de la imagen
+        window.addEventListener('click', function(event) {
+            const modal = document.getElementById('image-modal');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+
+        // Añadir evento para abrir imagen en modal
+        document.querySelectorAll('.evidence-image').forEach(img => {
+            img.addEventListener('click', function(e) {
+                e.stopPropagation();
+                openModal(this.src);
+            });
+        });
+
+        // Observador para animaciones al hacer scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', function() {
+            createParticles();
+            
+            // Observar elementos para animación
+            document.querySelectorAll('.section-reveal').forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>

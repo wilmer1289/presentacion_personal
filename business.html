@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Canvas | Wilmer Artemio Rodriguez Baltazar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #059669;
+            --accent: #dc2626;
+            --warning: #d97706;
+            --dark: #0f172a;
+            --light: #f8fafc;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: var(--light);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #2563eb 0%, #059669 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .floating {
+            animation: floating 6s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .pulse-glow {
+            animation: pulse-glow 4s ease-in-out infinite;
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(37, 99, 235, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(37, 99, 235, 0.6); }
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: linear-gradient(135deg, #2563eb, #059669);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .section-reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s ease;
+        }
+        
+        .section-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .canvas-card {
+            transition: all 0.3s ease;
+            border-left: 4px solid;
+            height: 100%;
+        }
+        
+        .canvas-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .particle {
+            position: absolute;
+            background: radial-gradient(circle, #2563eb 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        
+        .canvas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .value-pill {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin: 2px;
+            font-size: 0.75rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body class="min-h-screen relative">
+    <!-- Fondo de partículas -->
+    <div id="particles-container" class="fixed inset-0 z-0"></div>
+    
+    <!-- Navegación -->
+    <nav class="fixed top-0 w-full z-50 py-4 px-6 glass-card">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-r from-blue-500 to-green-500 flex items-center justify-center pulse-glow">
+                    <span class="text-white font-bold text-lg">W</span>
+                </div>
+                <span class="text-xl font-bold gradient-text">Wilmer Rodriguez</span>
+            </div>
+            
+            <div class="hidden md:flex space-x-8">
+                <a href="Presentacion.html" class="nav-link text-blue-200 hover:text-white font-medium transition-all duration-300">Inicio</a>
+                <a href="habilidades.html" class="nav-link text-blue-200 hover:text-white font-medium transition-all duration-300">Habilidades</a>
+                <a href="retos.html" class="nav-link text-blue-200 hover:text-white font-medium transition-all duration-300">Retos</a>
+                <a href="acciones.html" class="nav-link text-blue-200 hover:text-white font-medium transition-all duration-300">Acciones</a>
+                <a href="#canvas" class="nav-link text-blue-200 hover:text-white font-medium transition-all duration-300">Business Canvas</a>
+            </div>
+            
+            <button class="md:hidden text-blue-200 text-2xl" id="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Menú móvil -->
+        <div id="mobile-menu" class="hidden md:hidden mt-4 py-4 glass-card rounded-lg">
+            <div class="flex flex-col space-y-4 px-4">
+                <a href="index.html" class="text-blue-200 hover:text-white font-medium transition-all duration-300">Inicio</a>
+                <a href="habilidades.html" class="text-blue-200 hover:text-white font-medium transition-all duration-300">Habilidades</a>
+                <a href="retos.html" class="text-blue-200 hover:text-white font-medium transition-all duration-300">Retos</a>
+                <a href="acciones.html" class="text-blue-200 hover:text-white font-medium transition-all duration-300">Acciones</a>
+                <a href="#canvas" class="text-blue-200 hover:text-white font-medium transition-all duration-300">Business Canvas</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="pt-32 pb-20 relative">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <!-- Elementos decorativos -->
+            <div class="absolute top-20 left-10 w-6 h-6 bg-blue-500 rounded-full floating opacity-60"></div>
+            <div class="absolute top-40 right-20 w-8 h-8 bg-green-500 rounded-full floating opacity-40" style="animation-delay: 1s;"></div>
+            
+            <div class="mb-8">
+                <div class="w-32 h-32 mx-auto mb-6 rounded-full bg-gradient-to-br from-blue-600 to-green-500 flex items-center justify-center pulse-glow">
+                    <i class="fas fa-chart-line text-5xl text-white"></i>
+                </div>
+            </div>
+            
+            <h1 class="text-5xl md:text-6xl font-black mb-6 text-white">
+                Business Model Canvas
+            </h1>
+            
+            <div class="text-2xl md:text-3xl text-blue-300 font-light mb-8">
+                Mi Modelo de Negocio Personal
+            </div>
+            
+            <p class="text-xl text-blue-200 max-w-3xl mx-auto leading-relaxed mb-12">
+                Un framework estratégico que define mi propuesta de valor personal, 
+                relaciones clave y los recursos que me impulsan hacia el éxito profesional.
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+                <div class="glass-card p-6 text-center">
+                    <div class="text-3xl font-bold gradient-text mb-2">9</div>
+                    <div class="text-blue-300">Componentes Clave</div>
+                </div>
+                <div class="glass-card p-6 text-center">
+                    <div class="text-3xl font-bold gradient-text mb-2">4</div>
+                    <div class="text-blue-300">Pilares Fundamentales</div>
+                </div>
+                <div class="glass-card p-6 text-center">
+                    <div class="text-3xl font-bold gradient-text mb-2">1</div>
+                    <div class="text-blue-300">Propuesta Central</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Business Canvas Grid -->
+    <section id="canvas" class="py-20 relative section-reveal">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">
+                    Mi Canvas <span class="gradient-text">Personal</span>
+                </h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-blue-500 to-green-500 mx-auto mb-8"></div>
+                <p class="text-xl text-blue-200 max-w-2xl mx-auto">
+                    Estrategia integral que define mi desarrollo profesional y personal
+                </p>
+            </div>
+
+            <div class="canvas-grid">
+                <!-- ¿QUIÉN ERES? -->
+                <div class="canvas-card glass-card p-6 border-blue-500">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-blue-500/20 rounded-xl flex items-center justify-center mr-4">
+                            <i class="fas fa-user text-xl text-blue-400"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">¿QUIÉN ERES?</h3>
+                    </div>
+                    <p class="text-blue-200 mb-4">
+                        Soy un estudiante comprometido, curioso y con deseos de crecer personal y profesionalmente.
+                    </p>
+                    <div class="space-y-2">
+                        <span class="value-pill">Comprometido</span>
+                        <span class="value-pill">Curioso</span>
+                        <span class="value-pill">En crecimiento</span>
+                        <span class="value-pill">Estudiante</span>
+                    </div>
+                </div>
+
+                <!-- ¿QUÉ HACES, QUÉ OFRECES? -->
+                <div class="canvas-card glass-card p-6 border-green-500">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-green-500/20 rounded-xl flex items-center justify-center mr-4">
+                            <i class="fas fa-bullseye text-xl text-green-400"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">¿QUÉ HACES, QUÉ OFRECES?</h3>
+                    </div>
+                    <p class="text-blue-200 mb-4">
+                        Me esfuerzo por superarme constantemente. Ofrezco compromiso y responsabilidad en todo lo que emprendo.
+                    </p>
+                    <div class="space-y-2">
+                        <span class="value-pill">Superación constante</span>
+                        <span class="value-pill">Compromiso</span>
+                        <span class="value-pill">Responsabilidad</span>
+                        <span class="value-pill">Esfuerzo</span>
+                    </div>
+                </div>
+
+                <!-- ¿POR QUÉ TÚ? -->
+                <div class="canvas-card glass-card p-6 border-purple-500">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-purple-500/20 rounded-xl flex items-center justify-center mr-4">
+                            <i class="fas fa-star text-xl text-purple-400"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">¿POR QUÉ TÚ?</h3>
+                    </div>
+                    <p class="text-blue-200 mb-4">
+                        Busco mejorar todo lo que hago y no me rindo fácilmente. Mi perseverancia y búsqueda constante de la excelencia me diferencian.
+                    </p>
+                    <div class="space-y-2">
+                        <span class="value-pill">Mejora continua</span>
+                        <span class="value-pill">Perseverancia</span>
+                        <span class="value-pill">Resiliencia</span>
+                        <span class="value-pill">Excelencia</span>
+                    </div>
+                </div>
+
+                <!-- ¿CÓMO AYUDAS? -->
+                <div class="canvas-card glass-card p-6 border-yellow-500">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-yellow-500/20 rounded-xl flex items-center justify-center mr-4">
+                            <i class="fas fa-hands-helping text-xl text-yellow-400"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">¿CÓMO AYUDAS?</h3>
+                    </div>
+                    <p class="text-blue-200 mb-4">
+                        Ayudo compartiendo lo que sé, apoyando a mis compañeros en sus tareas y colaborando en grupo. También inspiro a otros a esforzarse y seguir aprendiendo.
+                    </p>
+                    <div class="space-y-2">
+                        <span class="value-pill">Compartir conocimiento</span>
+                        <span class="value-pill">Apoyo académico</span>
+                        <span class="value-pill">Colaboración</span>
+                        <span class="value-pill">Inspiración</span>
+                    </div>
+                </div>
+
+                <!-- ¿QUIÉNES TE AYUDAN? -->
+                <div class="canvas-card glass-card p-6 border-red-500">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-red-500/20 rounded-xl flex items-center justify-center mr-4">
+                            <i class="fas fa-users text-xl text-red-400"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">¿QUIÉNES TE AYUDAN?</h3>
+                    </div>
+                    <p class="text-blue-200 mb-4">
+                        Mi familia, amigos y profesores, quienes me motivan y me orientan para mejorar cada día, también me apoyan mis compañeros de estudio, compartiendo ideas y experiencias.
+                    </p>
+                    <div class="space-y-2">
+                        <span class="value-pill">Familia</span>
+                        <span class="value-pill">Amigos</span>
+                        <span class="value-pill">Profesores</span>
+                        <span class="value-pill">Compañeros</span>
+                    </div>
+                </div>
+
+                <!-- ¿CÓMO ME CONOCEN? -->
+                <div class="canvas-card glass-card p-6 border-indigo-500">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-indigo-500/20 rounded-xl flex items-center justify-center mr-4">
+                            <i class="fas fa-network-wired text-xl text-indigo-400"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">¿CÓMO ME CONOCEN?</h3>
+                    </div>
+                    <p class="text-blue-200 mb-4">
+                        Me conocen por mi forma de ser responsable, amable y colaborador. Mi reputación se construye sobre la confianza y consistencia en mis acciones.
+                    </p>
+                    <div class="space-y-2">
+                        <span class="value-pill">Responsable</span>
+                        <span class="value-pill">Amable</span>
+                        <span class="value-pill">Colaborador</span>
+                        <span class="value-pill">Confiable</span>
+                    </div>
+                </div>
+
+                <!-- ¿QUIÉN TIENE QUE CONOCERME? -->
+                <div class="canvas-card glass-card p-6 border-pink-500">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-pink-500/20 rounded-xl flex items-center justify-center mr-4">
+                            <i class="fas fa-bullhorn text-xl text-pink-400"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">¿QUIÉN TIENE QUE CONOCERME?</h3>
+                    </div>
+                    <p class="text-blue-200 mb-4">
+                        Mis profesores, compañeros, personas que valoren el esfuerzo, la honestidad y el trabajo en equipo, también quienes buscan a alguien confiable y con iniciativa.
+                    </p>
+                    <div class="space-y-2">
+                        <span class="value-pill">Profesores</span>
+                        <span class="value-pill">Compañeros</span>
+                        <span class="value-pill">Líderes</span>
+                        <span class="value-pill">Colaboradores</span>
+                    </div>
+                </div>
+
+                <!-- ¿QUÉ NECESITAS? -->
+                <div class="canvas-card glass-card p-6 border-teal-500">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-teal-500/20 rounded-xl flex items-center justify-center mr-4">
+                            <i class="fas fa-tools text-xl text-teal-400"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">¿QUÉ NECESITAS?</h3>
+                    </div>
+                    <p class="text-blue-200 mb-4">
+                        Motivación constante, oportunidades para demostrar mis habilidades, orientación para seguir aprendiendo y mejorar cada día.
+                    </p>
+                    <div class="space-y-2">
+                        <span class="value-pill">Motivación</span>
+                        <span class="value-pill">Oportunidades</span>
+                        <span class="value-pill">Orientación</span>
+                        <span class="value-pill">Aprendizaje continuo</span>
+                    </div>
+                </div>
+
+                <!-- ¿QUÉ OBTIENES? -->
+                <div class="canvas-card glass-card p-6 border-orange-500">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-orange-500/20 rounded-xl flex items-center justify-center mr-4">
+                            <i class="fas fa-trophy text-xl text-orange-400"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">¿QUÉ OBTIENES?</h3>
+                    </div>
+                    <p class="text-blue-200 mb-4">
+                        Satisfacción personal, aprendizaje, crecimiento, reconocimiento y nuevas oportunidades para alcanzar mis objetivos.
+                    </p>
+                    <div class="space-y-2">
+                        <span class="value-pill">Satisfacción personal</span>
+                        <span class="value-pill">Aprendizaje</span>
+                        <span class="value-pill">Crecimiento</span>
+                        <span class="value-pill">Reconocimiento</span>
+                        <span class="value-pill">Oportunidades</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Propuesta de Valor Central -->
+    <section class="py-20 relative section-reveal">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="glass-card p-8 text-center">
+                <div class="w-20 h-20 mx-auto mb-6 bg-gradient-to-br from-blue-500 to-green-500 rounded-full flex items-center justify-center">
+                    <i class="fas fa-gem text-3xl text-white"></i>
+                </div>
+                <h2 class="text-3xl font-bold text-white mb-6">Propuesta de Valor Central</h2>
+                
+                <div class="bg-gradient-to-r from-blue-500/20 to-green-500/20 rounded-xl p-6 border border-blue-500/30 mb-6">
+                    <p class="text-blue-200 text-lg">
+                        <strong>"Compromiso transformado en resultados"</strong>
+                    </p>
+                </div>
+                
+                <p class="text-blue-200 mb-6">
+                    Mi valor fundamental radica en la combinación de responsabilidad inquebrantable, 
+                    curiosidad intelectual y capacidad de colaboración, creando un perfil único que 
+                    genera confianza y resultados consistentes en cualquier entorno.
+                </p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="text-center">
+                        <div class="w-12 h-12 bg-blue-500/20 rounded-xl flex items-center justify-center mx-auto mb-3">
+                            <i class="fas fa-shield-alt text-xl text-blue-400"></i>
+                        </div>
+                        <h4 class="text-lg font-semibold text-white mb-2">Confianza</h4>
+                        <p class="text-blue-300 text-sm">Generada por consistencia y responsabilidad</p>
+                    </div>
+
+                    <div class="text-center">
+                        <div class="w-12 h-12 bg-green-500/20 rounded-xl flex items-center justify-center mx-auto mb-3">
+                            <i class="fas fa-rocket text-xl text-green-400"></i>
+                        </div>
+                        <h4 class="text-lg font-semibold text-white mb-2">Crecimiento</h4>
+                        <p class="text-green-300 text-sm">Constante evolución y aprendizaje</p>
+                    </div>
+
+                    <div class="text-center">
+                        <div class="w-12 h-12 bg-purple-500/20 rounded-xl flex items-center justify-center mx-auto mb-3">
+                            <i class="fas fa-handshake text-xl text-purple-400"></i>
+                        </div>
+                        <h4 class="text-lg font-semibold text-white mb-2">Colaboración</h4>
+                        <p class="text-purple-300 text-sm">Sinergia en trabajo en equipo</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Estrategia de Desarrollo -->
+    <section class="py-20 relative section-reveal">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">
+                    Estrategia de <span class="gradient-text">Desarrollo</span>
+                </h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-blue-500 to-green-500 mx-auto mb-8"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="glass-card p-6 text-center">
+                    <div class="w-16 h-16 bg-blue-500/20 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-graduation-cap text-2xl text-blue-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Formación Continua</h3>
+                    <p class="text-blue-300 text-sm">
+                        Mantenerme actualizado con las últimas tecnologías y metodologías
+                    </p>
+                </div>
+
+                <div class="glass-card p-6 text-center">
+                    <div class="w-16 h-16 bg-green-500/20 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-network-wired text-2xl text-green-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Networking Estratégico</h3>
+                    <p class="text-green-300 text-sm">
+                        Construir relaciones valiosas con profesionales y mentores
+                    </p>
+                </div>
+
+                <div class="glass-card p-6 text-center">
+                    <div class="w-16 h-16 bg-purple-500/20 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-bullseye text-2xl text-purple-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Proyectos Desafiantes</h3>
+                    <p class="text-purple-300 text-sm">
+                        Buscar oportunidades que impulsen mi crecimiento técnico
+                    </p>
+                </div>
+
+                <div class="glass-card p-6 text-center">
+                    <div class="w-16 h-16 bg-orange-500/20 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-chart-line text-2xl text-orange-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Métrica de Impacto</h3>
+                    <p class="text-orange-300 text-sm">
+                        Medir resultados y ajustar estrategias continuamente
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Navegación -->
+    <section class="py-16 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <a href="acciones.html" class="glass-card p-6 text-center transition-all duration-300 hover:scale-105 group">
+                    <i class="fas fa-arrow-left text-2xl text-blue-400 mb-4 group-hover:scale-110 transition-transform"></i>
+                    <h3 class="text-xl font-bold text-white mb-2">Plan de Acción</h3>
+                    <p class="text-blue-300">Volver a mis acciones concretas</p>
+                </a>
+                
+                <a href="Presentacion.html" class="glass-card p-6 text-center transition-all duration-300 hover:scale-105 group">
+                    <i class="fas fa-home text-2xl text-green-400 mb-4 group-hover:scale-110 transition-transform"></i>
+                    <h3 class="text-xl font-bold text-white mb-2">Inicio</h3>
+                    <p class="text-green-300">Volver a la página principal</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 glass-card border-t border-blue-500/20">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0 text-center md:text-left">
+                    <h3 class="text-2xl font-bold gradient-text mb-2">Wilmer Rodriguez</h3>
+                    <p class="text-blue-300">Business Model Canvas Personal</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-blue-300 hover:text-white transition duration-300 text-2xl">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                    <a href="#" class="text-blue-300 hover:text-white transition duration-300 text-2xl">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="#" class="text-blue-300 hover:text-white transition duration-300 text-2xl">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="border-t border-blue-500/20 mt-8 pt-8 text-center text-blue-400">
+                <p>&copy; 2025 Wilmer Artemio Rodriguez Baltazar. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Toggle del menú móvil
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // Animación de partículas
+        function createParticles() {
+            const container = document.getElementById('particles-container');
+            const particleCount = 30;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                const size = Math.random() * 100 + 20;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                
+                const opacity = Math.random() * 0.1 + 0.05;
+                particle.style.opacity = opacity;
+                
+                container.appendChild(particle);
+            }
+        }
+
+        // Observador para animaciones al hacer scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', function() {
+            createParticles();
+            
+            // Observar elementos para animación
+            document.querySelectorAll('.section-reveal').forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>

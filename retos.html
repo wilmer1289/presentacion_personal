@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retos | Wilmer Artemio Rodriguez Baltazar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #059669;
+            --accent: #dc2626;
+            --warning: #d97706;
+            --dark: #0f172a;
+            --light: #f8fafc;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: var(--light);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #2563eb 0%, #059669 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .floating {
+            animation: floating 6s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .pulse-glow {
+            animation: pulse-glow 4s ease-in-out infinite;
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(37, 99, 235, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(37, 99, 235, 0.6); }
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: linear-gradient(135deg, #2563eb, #059669);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .section-reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s ease;
+        }
+        
+        .section-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .foda-card {
+            transition: all 0.3s ease;
+            border-left: 4px solid;
+        }
+        
+        .foda-card:hover {
+            transform: translateX(8px);
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-left: 2rem;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #2563eb;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 12px;
+            bottom: -12px;
+            width: 2px;
+            background: #374151;
+        }
+        
+        .timeline-item:last-child::after {
+            display: none;
+        }
+        
+        .particle {
+            position: absolute;
+            background: radial-gradient(circle, #2563eb 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        
+        .progress-ring {
+            transform: rotate(-90deg);
+        }
+        
+        .progress-ring-circle {
+            transition: stroke-dashoffset 1.5s ease-in-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen relative">
+    <!-- Fondo de partículas -->
+    <div id="particles-container" class="fixed inset-0 z-0"></div>
+    
+    <!-- Navegación -->
+    <nav class="fixed top-0 w-full z-50 py-4 px-6 glass-card">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-r from-blue-500 to-green-500 flex items-center justify-center pulse-glow">
+                    <span class="text-white font-bold text-lg">W</span>
+                </div>
+                <span class="text-xl font-bold gradient-text">Wilmer Rodriguez</span>
+            </div>
+            
+            <div class="hidden md:flex space-x-8">
+                <a href="Presentacion.html" class="nav-link text-blue-200 hover:text-white font-medium transition-all duration-300">Inicio</a>
+                <a href="habilidades.html" class="nav-link text-blue-200 hover:text-white font-medium transition-all duration-300">Habilidades</a>
+                <a href="acciones.html" class="nav-link text-blue-200 hover:text-white font-medium transition-all duration-300">Acciones</a>
+            </div>
+            
+            <button class="md:hidden text-blue-200 text-2xl" id="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Menú móvil -->
+        <div id="mobile-menu" class="hidden md:hidden mt-4 py-4 glass-card rounded-lg">
+            <div class="flex flex-col space-y-4 px-4">
+                <a href="Presentacion.html" class="text-blue-200 hover:text-white font-medium transition-all duration-300">Inicio</a>
+                <a href="habilidades.html" class="text-blue-200 hover:text-white font-medium transition-all duration-300">Habilidades</a>
+                <a href="#foda" class="text-blue-200 hover:text-white font-medium transition-all duration-300">Análisis FODA</a>
+                <a href="#plan" class="text-blue-200 hover:text-white font-medium transition-all duration-300">Plan de Acción</a>
+                <a href="acciones.html" class="text-blue-200 hover:text-white font-medium transition-all duration-300">Acciones</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="pt-32 pb-20 relative">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <!-- Elementos decorativos -->
+            <div class="absolute top-20 left-10 w-6 h-6 bg-blue-500 rounded-full floating opacity-60"></div>
+            <div class="absolute top-40 right-20 w-8 h-8 bg-green-500 rounded-full floating opacity-40" style="animation-delay: 1s;"></div>
+            
+            <div class="mb-8">
+                <div class="w-32 h-32 mx-auto mb-6 rounded-full bg-gradient-to-br from-blue-600 to-green-500 flex items-center justify-center pulse-glow">
+                    <i class="fas fa-mountain text-5xl text-white"></i>
+                </div>
+            </div>
+            
+            <h1 class="text-5xl md:text-6xl font-black mb-6 text-white">
+                Mis Retos
+            </h1>
+            
+            <div class="text-2xl md:text-3xl text-blue-300 font-light mb-8">
+                Superando Obstáculos, Alcanzando Metas
+            </div>
+            
+            <p class="text-xl text-blue-200 max-w-3xl mx-auto leading-relaxed mb-12">
+                Cada desafío es una oportunidad para crecer. Aquí analizo mis áreas de mejora 
+                y establezco estrategias concretas para convertir obstáculos en peldaños hacia el éxito.
+            </p>
+        </div>
+    </section>
+
+    <!-- Análisis FODA -->
+    <section id="foda" class="py-20 relative section-reveal">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">
+                    Análisis <span class="gradient-text">FODA</span>
+                </h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-blue-500 to-green-500 mx-auto mb-8"></div>
+                <p class="text-xl text-blue-200 max-w-2xl mx-auto">
+                    Evaluación integral de mis Fortalezas, Oportunidades, Debilidades y Amenazas
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Fortalezas y Oportunidades -->
+                <div class="space-y-6">
+                    <!-- Fortalezas -->
+                    <div class="glass-card p-6 foda-card border-green-500">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-green-500/20 rounded-xl flex items-center justify-center mr-4">
+                                <i class="fas fa-trophy text-xl text-green-400"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white">Fortalezas</h3>
+                        </div>
+                        <ul class="text-blue-200 space-y-3">
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-400 mt-1 mr-3"></i>
+                                <span><strong>Capacidad de aprendizaje rápido:</strong> Asimilo nuevos conceptos y tecnologías con facilidad</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-400 mt-1 mr-3"></i>
+                                <span><strong>Perseverancia:</strong> Mantengo la constancia en proyectos a largo plazo</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-400 mt-1 mr-3"></i>
+                                <span><strong>Trabajo en equipo:</strong> Colaboro efectivamente en entornos grupales</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-400 mt-1 mr-3"></i>
+                                <span><strong>Pensamiento lógico:</strong> Abordo problemas de manera estructurada y analítica</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Oportunidades -->
+                    <div class="glass-card p-6 foda-card border-blue-500">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-blue-500/20 rounded-xl flex items-center justify-center mr-4">
+                                <i class="fas fa-bullseye text-xl text-blue-400"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white">Oportunidades</h3>
+                        </div>
+                        <ul class="text-blue-200 space-y-3">
+                            <li class="flex items-start">
+                                <i class="fas fa-star text-blue-400 mt-1 mr-3"></i>
+                                <span><strong>Mercado tecnológico en crecimiento:</strong> Alta demanda de desarrolladores calificados</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-star text-blue-400 mt-1 mr-3"></i>
+                                <span><strong>Educación en línea:</strong> Acceso a cursos y certificaciones de calidad</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-star text-blue-400 mt-1 mr-3"></i>
+                                <span><strong>Comunidades tech:</strong> Networking con profesionales del sector</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-star text-blue-400 mt-1 mr-3"></i>
+                                <span><strong>Trabajo remoto:</strong> Oportunidades laborales sin límites geográficos</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Debilidades y Amenazas -->
+                <div class="space-y-6">
+                    <!-- Debilidades -->
+                    <div class="glass-card p-6 foda-card border-red-500">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-red-500/20 rounded-xl flex items-center justify-center mr-4">
+                                <i class="fas fa-exclamation-triangle text-xl text-red-400"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white">Debilidades</h3>
+                        </div>
+                        <ul class="text-blue-200 space-y-3">
+                            <li class="flex items-start">
+                                <i class="fas fa-times text-red-400 mt-1 mr-3"></i>
+                                <span><strong>Comunicación asertiva:</strong> Dificultad para expresar ideas complejas de forma clara</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-times text-red-400 mt-1 mr-3"></i>
+                                <span><strong>Gestión de prioridades:</strong> Desafío para identificar y enfocarme en tareas críticas</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-times text-red-400 mt-1 mr-3"></i>
+                                <span><strong>Networking profesional:</strong> Habilidades limitadas para establecer conexiones estratégicas</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-times text-red-400 mt-1 mr-3"></i>
+                                <span><strong>Experiencia práctica:</strong> Limitada experiencia en proyectos a gran escala</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Amenazas -->
+                    <div class="glass-card p-6 foda-card border-yellow-500">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-yellow-500/20 rounded-xl flex items-center justify-center mr-4">
+                                <i class="fas fa-shield-alt text-xl text-yellow-400"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white">Amenazas</h3>
+                        </div>
+                        <ul class="text-blue-200 space-y-3">
+                            <li class="flex items-start">
+                                <i class="fas fa-bolt text-yellow-400 mt-1 mr-3"></i>
+                                <span><strong>Competencia creciente:</strong> Más desarrolladores ingresando al mercado</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-bolt text-yellow-400 mt-1 mr-3"></i>
+                                <span><strong>Cambios tecnológicos:</strong> Necesidad de actualización constante</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-bolt text-yellow-400 mt-1 mr-3"></i>
+                                <span><strong>Saturación laboral:</strong> Alta competencia por posiciones junior</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-bolt text-yellow-400 mt-1 mr-3"></i>
+                                <span><strong>Automatización:</strong> Herramientas IA que reemplazan tareas básicas</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Debilidad Principal -->
+    <section class="py-20 relative section-reveal">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">
+                    Debilidad <span class="gradient-text">Principal</span>
+                </h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-blue-500 to-green-500 mx-auto mb-8"></div>
+            </div>
+
+            <div class="glass-card p-8">
+                <div class="flex items-center mb-6">
+                    <div class="w-16 h-16 bg-red-500/20 rounded-xl flex items-center justify-center mr-4">
+                        <i class="fas fa-exclamation-circle text-2xl text-red-400"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-white">Comunicación Asertiva</h3>
+                        <p class="text-red-300">Dificultad para expresar ideas complejas de forma clara y persuasiva</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                    <div>
+                        <h4 class="text-lg font-semibold text-red-400 mb-4">Causas Identificadas</h4>
+                        <ul class="text-blue-200 space-y-3">
+                            <li class="flex items-start">
+                                <i class="fas fa-circle text-xs text-red-400 mt-2 mr-3"></i>
+                                <span>Falta de práctica en presentaciones formales</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-circle text-xs text-red-400 mt-2 mr-3"></i>
+                                <span>Dificultad para estructurar ideas de manera lógica</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-circle text-xs text-red-400 mt-2 mr-3"></i>
+                                <span>Limitada experiencia en debates técnicos</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="text-lg font-semibold text-orange-400 mb-4">Consecuencias</h4>
+                        <ul class="text-blue-200 space-y-3">
+                            <li class="flex items-start">
+                                <i class="fas fa-circle text-xs text-orange-400 mt-2 mr-3"></i>
+                                <span>Ideas valiosas no son comprendidas adecuadamente</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-circle text-xs text-orange-400 mt-2 mr-3"></i>
+                                <span>Dificultad para liderar discusiones técnicas</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-circle text-xs text-orange-400 mt-2 mr-3"></i>
+                                <span>Impacto limitado en reuniones de equipo</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="bg-red-500/10 rounded-xl p-4 border border-red-500/20">
+                    <h4 class="text-lg font-semibold text-red-400 mb-2">Impacto en Mi Desarrollo</h4>
+                    <p class="text-red-300 text-sm">
+                        Esta debilidad limita mi capacidad para influir en decisiones importantes y compartir 
+                        conocimientos de manera efectiva. Superarla es fundamental para posicionarme como 
+                        líder técnico y maximizar mi impacto en proyectos colaborativos.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Plan de Solución -->
+    <section id="plan" class="py-20 relative section-reveal">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">
+                    Plan de <span class="gradient-text">Solución</span>
+                </h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-blue-500 to-green-500 mx-auto mb-8"></div>
+            </div>
+
+            <!-- Meta Principal -->
+            <div class="glass-card p-8 mb-12 text-center">
+                <div class="w-20 h-20 mx-auto mb-6 bg-gradient-to-br from-blue-500 to-green-500 rounded-full flex items-center justify-center">
+                    <i class="fas fa-bullseye text-3xl text-white"></i>
+                </div>
+                <h3 class="text-3xl font-bold text-white mb-4">Meta Principal</h3>
+                <p class="text-xl text-blue-200 max-w-2xl mx-auto">
+                    Desarrollar habilidades de comunicación asertiva que me permitan expresar ideas complejas 
+                    de manera clara y persuasiva, mejorando mi capacidad de influencia en equipos técnicos 
+                    en un plazo de 6 meses.
+                </p>
+            </div>
+
+            <!-- Objetivos Específicos -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                <div class="glass-card p-6 text-center">
+                    <div class="w-16 h-16 bg-green-500/20 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-comments text-2xl text-green-400"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3">Objetivo 1</h4>
+                    <p class="text-green-400 font-semibold mb-3">Comunicación Técnica</p>
+                    <p class="text-blue-200 text-sm">
+                        Participar en 2 presentaciones técnicas mensuales y recibir retroalimentación 
+                        estructurada sobre claridad y efectividad.
+                    </p>
+                </div>
+
+                <div class="glass-card p-6 text-center">
+                    <div class="w-16 h-16 bg-blue-500/20 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-users text-2xl text-blue-400"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3">Objetivo 2</h4>
+                    <p class="text-blue-400 font-semibold mb-3">Liderazgo en Discusiones</p>
+                    <p class="text-blue-200 text-sm">
+                        Liderar al menos 1 reunión técnica semanal, preparando guías estructuradas 
+                        y moderando debates de manera efectiva.
+                    </p>
+                </div>
+
+                <div class="glass-card p-6 text-center">
+                    <div class="w-16 h-16 bg-purple-500/20 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-book text-2xl text-purple-400"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3">Objetivo 3</h4>
+                    <p class="text-purple-400 font-semibold mb-3">Documentación Clara</p>
+                    <p class="text-blue-200 text-sm">
+                        Crear documentación técnica para 3 proyectos, aplicando principios de 
+                        comunicación efectiva y recibiendo revisiones de pares.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Línea de Tiempo -->
+            <div class="glass-card p-8">
+                <h3 class="text-2xl font-bold text-white mb-8 text-center">Línea de Tiempo de Implementación</h3>
+                
+                <div class="space-y-8">
+                    <div class="timeline-item">
+                        <div class="glass-card p-6">
+                            <h4 class="text-xl font-bold text-white mb-2">Mes 1: Fundamentos</h4>
+                            <p class="text-blue-200 mb-3">Establecer bases de comunicación efectiva</p>
+                            <ul class="text-blue-300 text-sm space-y-1">
+                                <li>• Completar curso de comunicación asertiva</li>
+                                <li>• Practicar técnicas de estructuración de ideas</li>
+                                <li>• Grabar y analizar 3 presentaciones personales</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="glass-card p-6">
+                            <h4 class="text-xl font-bold text-white mb-2">Meses 2-3: Aplicación Práctica</h4>
+                            <p class="text-blue-200 mb-3">Implementar técnicas en entornos reales</p>
+                            <ul class="text-blue-300 text-sm space-y-1">
+                                <li>• Participar en reuniones técnicas activamente</li>
+                                <li>• Recibir mentoría en comunicación técnica</li>
+                                <li>• Crear primera documentación técnica</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="glass-card p-6">
+                            <h4 class="text-xl font-bold text-white mb-2">Meses 4-5: Liderazgo Comunicativo</h4>
+                            <p class="text-blue-200 mb-3">Asumir roles de comunicación más activos</p>
+                            <ul class="text-blue-300 text-sm space-y-1">
+                                <li>• Liderar reuniones técnicas semanales</li>
+                                <li>• Presentar en foros de la comunidad tech</li>
+                                <li>• Mentorar a compañeros en comunicación técnica</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="glass-card p-6">
+                            <h4 class="text-xl font-bold text-white mb-2">Mes 6: Consolidación</h4>
+                            <p class="text-blue-200 mb-3">Evaluar progreso y establecer mantenimiento</p>
+                            <ul class="text-blue-300 text-sm space-y-1">
+                                <li>• Evaluación 360° de habilidades comunicativas</li>
+                                <li>• Presentación final ante audiencia técnica</li>
+                                <li>• Plan de desarrollo continuo</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Navegación -->
+    <section class="py-16 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <a href="habilidades.html" class="glass-card p-6 text-center transition-all duration-300 hover:scale-105 group">
+                    <i class="fas fa-arrow-left text-2xl text-blue-400 mb-4 group-hover:scale-110 transition-transform"></i>
+                    <h3 class="text-xl font-bold text-white mb-2">Mis Habilidades</h3>
+                    <p class="text-blue-300">Volver a ver mis competencias</p>
+                </a>
+                
+                <a href="aciones.html" class="glass-card p-6 text-center transition-all duration-300 hover:scale-105 group">
+                    <i class="fas fa-arrow-right text-2xl text-green-400 mb-4 group-hover:scale-110 transition-transform"></i>
+                    <h3 class="text-xl font-bold text-white mb-2">Acciones Concretas</h3>
+                    <p class="text-green-300">Ver plan de implementación</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 glass-card border-t border-blue-500/20">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0 text-center md:text-left">
+                    <h3 class="text-2xl font-bold gradient-text mb-2">Wilmer Rodriguez</h3>
+                    <p class="text-blue-300">Superando Retos, Alcanzando Metas</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-blue-300 hover:text-white transition duration-300 text-2xl">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                    <a href="#" class="text-blue-300 hover:text-white transition duration-300 text-2xl">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="#" class="text-blue-300 hover:text-white transition duration-300 text-2xl">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="border-t border-blue-500/20 mt-8 pt-8 text-center text-blue-400">
+                <p>&copy; 2025 Wilmer Artemio Rodriguez Baltazar. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Toggle del menú móvil
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // Animación de partículas
+        function createParticles() {
+            const container = document.getElementById('particles-container');
+            const particleCount = 30;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                const size = Math.random() * 100 + 20;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                
+                const opacity = Math.random() * 0.1 + 0.05;
+                particle.style.opacity = opacity;
+                
+                container.appendChild(particle);
+            }
+        }
+
+        // Observador para animaciones al hacer scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', function() {
+            createParticles();
+            
+            // Observar elementos para animación
+            document.querySelectorAll('.section-reveal').forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
